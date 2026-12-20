@@ -31,7 +31,7 @@
     {
       "atomType": "Output",
       "x": 0.98,
-      "y": 0.5915,
+      "y": 0.5862,
       "uniqueID": "id-141791",
       "ioValues": [
         {
@@ -42,8 +42,8 @@
     },
     {
       "atomType": "Molecule",
-      "x": 0.6581,
-      "y": 0.2781,
+      "x": 0.6603,
+      "y": 0.6761,
       "uniqueID": "id-141793",
       "name": "References",
       "ioValues": [
@@ -319,8 +319,8 @@
     },
     {
       "atomType": "Molecule",
-      "x": 0.1275,
-      "y": 0.7167,
+      "x": 0.2222,
+      "y": 0.7405,
       "uniqueID": "id-141830",
       "name": "Rosette Slots",
       "ioValues": [
@@ -598,8 +598,8 @@
     },
     {
       "atomType": "Molecule",
-      "x": 0.2696,
-      "y": 0.5222,
+      "x": 0.3406,
+      "y": 0.4222,
       "uniqueID": "id-141885",
       "name": "Face Plate",
       "ioValues": [
@@ -946,8 +946,8 @@
     },
     {
       "atomType": "Molecule",
-      "x": 0.1275,
-      "y": 0.3577,
+      "x": 0.2434,
+      "y": 0.4915,
       "uniqueID": "id-141939",
       "name": "Spacer Frame",
       "ioValues": [
@@ -1207,8 +1207,8 @@
     },
     {
       "atomType": "Molecule",
-      "x": 0.2696,
-      "y": 0.9111,
+      "x": 0.3406,
+      "y": 0.8222,
       "uniqueID": "id-142192",
       "name": "Rotary Damper",
       "ioValues": [
@@ -1647,6 +1647,22 @@
               "name": "Standoff",
               "type": "number",
               "options": []
+            },
+            {
+              "atomType": "Tag",
+              "x": 0.88,
+              "y": 0.7,
+              "uniqueID": "id-142894",
+              "name": "rotor",
+              "ioValues": [
+                {
+                  "name": "geometry",
+                  "ioValue": "__GEOMETRY_INPUT__"
+                }
+              ],
+              "tags": [
+                "rotor"
+              ]
             }
           ],
           "allConnectors": [
@@ -1708,12 +1724,17 @@
             {
               "ap2Name": "geometry",
               "ap1ID": "id-142218",
-              "ap2ID": "id-142219"
+              "ap2ID": "id-142894"
             },
             {
               "ap2Name": "number or geometry",
               "ap1ID": "id-142219",
               "ap2ID": "id-142197"
+            },
+            {
+              "ap2Name": "geometry",
+              "ap1ID": "id-142894",
+              "ap2ID": "id-142219"
             }
           ],
           "fileTypeVersion": 1
@@ -2240,6 +2261,22 @@
                   "ioValue": 19.249999999999996
                 }
               ]
+            },
+            {
+              "atomType": "Tag",
+              "x": 0.82,
+              "y": 0.65,
+              "uniqueID": "id-142897",
+              "name": "knob",
+              "ioValues": [
+                {
+                  "name": "geometry",
+                  "ioValue": "__GEOMETRY_INPUT__"
+                }
+              ],
+              "tags": [
+                "knob"
+              ]
             }
           ],
           "allConnectors": [
@@ -2281,12 +2318,17 @@
             {
               "ap2Name": "geometry",
               "ap1ID": "id-142247",
-              "ap2ID": "id-142248"
+              "ap2ID": "id-142897"
             },
             {
               "ap2Name": "number or geometry",
               "ap1ID": "id-142248",
               "ap2ID": "id-142222"
+            },
+            {
+              "ap2Name": "geometry",
+              "ap1ID": "id-142897",
+              "ap2ID": "id-142248"
             }
           ],
           "fileTypeVersion": 1
@@ -3061,6 +3103,269 @@
             }
           ],
           "fileTypeVersion": 1
+        },
+        {
+          "atomType": "Molecule",
+          "x": 0.85,
+          "y": 0.85,
+          "uniqueID": "id-142916",
+          "name": "Print Files",
+          "ioValues": [
+            {
+              "name": "Parts",
+              "ioValue": "__GEOMETRY_INPUT__"
+            }
+          ],
+          "topLevel": false,
+          "allAtoms": [
+            {
+              "atomType": "Output",
+              "x": 0.98,
+              "y": 0.5,
+              "uniqueID": "id-142918",
+              "ioValues": [
+                {
+                  "name": "number or geometry",
+                  "ioValue": "__GEOMETRY_INPUT__"
+                }
+              ]
+            },
+            {
+              "atomType": "Input",
+              "x": 0.0187,
+              "y": 0.1136,
+              "uniqueID": "id-142920",
+              "name": "Parts",
+              "type": "geometry",
+              "options": []
+            },
+            {
+              "atomType": "ExtractTag",
+              "x": 0.3,
+              "y": 0.3,
+              "uniqueID": "id-142923",
+              "name": "Extract rotor",
+              "ioValues": [
+                {
+                  "name": "geometry",
+                  "ioValue": "__GEOMETRY_INPUT__"
+                }
+              ],
+              "tagIndex": 0,
+              "selectedTags": [
+                "rotor"
+              ],
+              "includeUntagged": false,
+              "notKeepOut": false
+            },
+            {
+              "atomType": "Rotate",
+              "x": 0.52,
+              "y": 0.3,
+              "uniqueID": "id-142926",
+              "ioValues": [
+                {
+                  "name": "geometry",
+                  "ioValue": "__GEOMETRY_INPUT__"
+                },
+                {
+                  "name": "x-axis degrees",
+                  "ioValue": 180
+                },
+                {
+                  "name": "y-axis degrees",
+                  "ioValue": 0
+                },
+                {
+                  "name": "z-axis degrees",
+                  "ioValue": 0
+                }
+              ]
+            },
+            {
+              "atomType": "Export",
+              "x": 0.75,
+              "y": 0.3,
+              "uniqueID": "id-142932",
+              "ioValues": [
+                {
+                  "name": "geometry",
+                  "ioValue": "__GEOMETRY_INPUT__"
+                },
+                {
+                  "name": "File Type",
+                  "ioValue": "STEP",
+                  "currentEquation": "STEP"
+                },
+                {
+                  "name": "Resolution (dpi)",
+                  "ioValue": 96
+                },
+                {
+                  "name": "STL Tolerance",
+                  "ioValue": 0.05
+                },
+                {
+                  "name": "Part Name",
+                  "ioValue": "Vent Cover Rotor",
+                  "currentEquation": "Vent Cover Rotor"
+                }
+              ],
+              "type": null,
+              "resolution": 96,
+              "importIndex": 0,
+              "partName": "Vent Cover Rotor"
+            },
+            {
+              "atomType": "ExtractTag",
+              "x": 0.3,
+              "y": 0.7,
+              "uniqueID": "id-142938",
+              "name": "Extract knob",
+              "ioValues": [
+                {
+                  "name": "geometry",
+                  "ioValue": "__GEOMETRY_INPUT__"
+                }
+              ],
+              "tagIndex": 0,
+              "selectedTags": [
+                "knob"
+              ],
+              "includeUntagged": false,
+              "notKeepOut": false
+            },
+            {
+              "atomType": "Rotate",
+              "x": 0.52,
+              "y": 0.7,
+              "uniqueID": "id-142941",
+              "ioValues": [
+                {
+                  "name": "geometry",
+                  "ioValue": "__GEOMETRY_INPUT__"
+                },
+                {
+                  "name": "x-axis degrees",
+                  "ioValue": 180
+                },
+                {
+                  "name": "y-axis degrees",
+                  "ioValue": 0
+                },
+                {
+                  "name": "z-axis degrees",
+                  "ioValue": 0
+                }
+              ]
+            },
+            {
+              "atomType": "Export",
+              "x": 0.75,
+              "y": 0.7,
+              "uniqueID": "id-142947",
+              "ioValues": [
+                {
+                  "name": "geometry",
+                  "ioValue": "__GEOMETRY_INPUT__"
+                },
+                {
+                  "name": "File Type",
+                  "ioValue": "STEP",
+                  "currentEquation": "STEP"
+                },
+                {
+                  "name": "Resolution (dpi)",
+                  "ioValue": 96
+                },
+                {
+                  "name": "STL Tolerance",
+                  "ioValue": 0.05
+                },
+                {
+                  "name": "Part Name",
+                  "ioValue": "Vent Cover Knob",
+                  "currentEquation": "Vent Cover Knob"
+                }
+              ],
+              "type": null,
+              "resolution": 96,
+              "importIndex": 0,
+              "partName": "Vent Cover Knob"
+            },
+            {
+              "atomType": "Assembly",
+              "x": 0.75,
+              "y": 0.5,
+              "uniqueID": "id-142953",
+              "ioValues": [
+                {
+                  "name": "makeDisjoint",
+                  "ioValue": false
+                },
+                {
+                  "name": "Shape 1",
+                  "ioValue": "__GEOMETRY_INPUT__"
+                },
+                {
+                  "name": "Shape2",
+                  "ioValue": "__GEOMETRY_INPUT__"
+                },
+                {
+                  "name": "Shape3",
+                  "ioValue": "__GEOMETRY_INPUT__"
+                }
+              ]
+            }
+          ],
+          "allConnectors": [
+            {
+              "ap2Name": "geometry",
+              "ap1ID": "id-142920",
+              "ap2ID": "id-142923"
+            },
+            {
+              "ap2Name": "geometry",
+              "ap1ID": "id-142920",
+              "ap2ID": "id-142938"
+            },
+            {
+              "ap2Name": "geometry",
+              "ap1ID": "id-142923",
+              "ap2ID": "id-142926"
+            },
+            {
+              "ap2Name": "geometry",
+              "ap1ID": "id-142926",
+              "ap2ID": "id-142932"
+            },
+            {
+              "ap2Name": "Shape 1",
+              "ap1ID": "id-142926",
+              "ap2ID": "id-142953"
+            },
+            {
+              "ap2Name": "geometry",
+              "ap1ID": "id-142938",
+              "ap2ID": "id-142941"
+            },
+            {
+              "ap2Name": "geometry",
+              "ap1ID": "id-142941",
+              "ap2ID": "id-142947"
+            },
+            {
+              "ap2Name": "Shape2",
+              "ap1ID": "id-142941",
+              "ap2ID": "id-142953"
+            },
+            {
+              "ap2Name": "number or geometry",
+              "ap1ID": "id-142953",
+              "ap2ID": "id-142918"
+            }
+          ],
+          "fileTypeVersion": 1
         }
       ],
       "allConnectors": [
@@ -3115,6 +3420,11 @@
           "ap2ID": "id-142516"
         },
         {
+          "ap2Name": "Parts",
+          "ap1ID": "id-142509",
+          "ap2ID": "id-142916"
+        },
+        {
           "ap2Name": "number or geometry",
           "ap1ID": "id-142516",
           "ap2ID": "id-142194"
@@ -3129,8 +3439,8 @@
     },
     {
       "atomType": "Molecule",
-      "x": 0.2696,
-      "y": 0.7167,
+      "x": 0.3406,
+      "y": 0.6222,
       "uniqueID": "id-142524",
       "name": "Rotor Clearance",
       "ioValues": [
@@ -3484,604 +3794,9 @@
       "fileTypeVersion": 1
     },
     {
-      "atomType": "Molecule",
-      "x": 0.2696,
-      "y": 0.1333,
-      "uniqueID": "id-142613",
-      "name": "Mounting Screws",
-      "ioValues": [
-        {
-          "name": "Width",
-          "ioValue": 349
-        },
-        {
-          "name": "Height",
-          "ioValue": 300
-        },
-        {
-          "name": "Face_Front",
-          "ioValue": 19.049999999999997,
-          "currentEquation": "3*Ply"
-        }
-      ],
-      "topLevel": false,
-      "allAtoms": [
-        {
-          "atomType": "Output",
-          "x": 0.98,
-          "y": 0.5,
-          "uniqueID": "id-142615",
-          "ioValues": [
-            {
-              "name": "number or geometry",
-              "ioValue": "__GEOMETRY_INPUT__"
-            }
-          ]
-        },
-        {
-          "atomType": "Input",
-          "x": 0.0187,
-          "y": 0.1136,
-          "uniqueID": "id-142617",
-          "name": "Width",
-          "type": "number",
-          "options": []
-        },
-        {
-          "atomType": "Input",
-          "x": 0.0187,
-          "y": 0.1818,
-          "uniqueID": "id-142620",
-          "name": "Height",
-          "type": "number",
-          "options": []
-        },
-        {
-          "atomType": "Input",
-          "x": 0.0187,
-          "y": 0.25,
-          "uniqueID": "id-142623",
-          "name": "Face_Front",
-          "type": "number",
-          "options": []
-        },
-        {
-          "atomType": "GitHubMolecule",
-          "x": 0.25,
-          "y": 0.5,
-          "uniqueID": "id-142641",
-          "name": "-6-Wood-Screw",
-          "ioValues": [
-            {
-              "name": "Length",
-              "ioValue": 1.5
-            }
-          ],
-          "topLevel": false,
-          "allAtoms": [
-            {
-              "atomType": "Output",
-              "x": 0.98,
-              "y": 0.5,
-              "uniqueID": "id-142627",
-              "ioValues": [
-                {
-                  "name": "number or geometry",
-                  "ioValue": "__GEOMETRY_INPUT__"
-                }
-              ]
-            },
-            {
-              "atomType": "Circle",
-              "x": 0.1349,
-              "y": 0.5706,
-              "uniqueID": "id-142628",
-              "ioValues": [
-                {
-                  "name": "diameter",
-                  "ioValue": 3.3
-                }
-              ]
-            },
-            {
-              "atomType": "Circle",
-              "x": 0.1098,
-              "y": 0.3746,
-              "uniqueID": "id-142629",
-              "ioValues": [
-                {
-                  "name": "diameter",
-                  "ioValue": 8.5
-                }
-              ]
-            },
-            {
-              "atomType": "Move",
-              "x": 0.2255,
-              "y": 0.663,
-              "uniqueID": "id-142630",
-              "ioValues": [
-                {
-                  "name": "geometry",
-                  "ioValue": "__GEOMETRY_INPUT__"
-                },
-                {
-                  "name": "xDist",
-                  "ioValue": 0
-                },
-                {
-                  "name": "yDist",
-                  "ioValue": 0
-                },
-                {
-                  "name": "zDist",
-                  "ioValue": -4
-                }
-              ]
-            },
-            {
-              "atomType": "Loft",
-              "x": 0.332,
-              "y": 0.3733,
-              "uniqueID": "id-142631",
-              "ioValues": [
-                {
-                  "name": "smooth",
-                  "ioValue": false
-                },
-                {
-                  "name": "Shape 1",
-                  "ioValue": "__GEOMETRY_INPUT__"
-                },
-                {
-                  "name": "Shape 2",
-                  "ioValue": "__GEOMETRY_INPUT__"
-                },
-                {
-                  "name": "Shape 3",
-                  "ioValue": "__GEOMETRY_INPUT__"
-                },
-                {
-                  "name": "smooth",
-                  "ioValue": false
-                },
-                {
-                  "name": "Shape 1",
-                  "ioValue": "__GEOMETRY_INPUT__"
-                },
-                {
-                  "name": "Shape 2",
-                  "ioValue": "__GEOMETRY_INPUT__"
-                },
-                {
-                  "name": "Shape 3",
-                  "ioValue": "__GEOMETRY_INPUT__"
-                }
-              ],
-              "closedSelection": 0
-            },
-            {
-              "atomType": "Extrude",
-              "x": 0.3796,
-              "y": 0.6657,
-              "uniqueID": "id-142632",
-              "ioValues": [
-                {
-                  "name": "geometry",
-                  "ioValue": "__GEOMETRY_INPUT__"
-                },
-                {
-                  "name": "height",
-                  "ioValue": -34.099999999999994
-                }
-              ]
-            },
-            {
-              "atomType": "Assembly",
-              "x": 0.4722,
-              "y": 0.3315,
-              "uniqueID": "id-142633",
-              "name": "Fusion",
-              "ioValues": [
-                {
-                  "name": "makeDisjoint",
-                  "ioValue": true
-                },
-                {
-                  "name": "Shape 1",
-                  "ioValue": "__GEOMETRY_INPUT__"
-                },
-                {
-                  "name": "Shape 2",
-                  "ioValue": "__GEOMETRY_INPUT__"
-                },
-                {
-                  "name": "Shape3",
-                  "ioValue": "__GEOMETRY_INPUT__"
-                }
-              ]
-            },
-            {
-              "atomType": "Add-BOM-Tag",
-              "x": 0.5899,
-              "y": 0.1758,
-              "uniqueID": "id-142634",
-              "name": "Add BOM Tag",
-              "ioValues": [
-                {
-                  "name": "geometry",
-                  "ioValue": "__GEOMETRY_INPUT__"
-                },
-                {
-                  "name": "Item Name",
-                  "ioValue": "1.5in screw",
-                  "currentEquation": "#6 Screw"
-                },
-                {
-                  "name": "Number Needed",
-                  "ioValue": 1
-                },
-                {
-                  "name": "Cost (USD)",
-                  "ioValue": 0
-                },
-                {
-                  "name": "Source Link",
-                  "ioValue": ""
-                }
-              ],
-              "BOMitem": {
-                "BOMitemName": "1.5in screw",
-                "numberNeeded": 1,
-                "costUSD": 0,
-                "source": ""
-              }
-            },
-            {
-              "atomType": "Color",
-              "x": 0.7156,
-              "y": 0.4986,
-              "uniqueID": "id-142635",
-              "ioValues": [
-                {
-                  "name": "geometry",
-                  "ioValue": "__GEOMETRY_INPUT__"
-                }
-              ],
-              "selectedColor": "Mauve "
-            },
-            {
-              "atomType": "Circle",
-              "x": 0.6059,
-              "y": 0.8017,
-              "uniqueID": "id-142636",
-              "ioValues": [
-                {
-                  "name": "diameter",
-                  "ioValue": 10
-                }
-              ]
-            },
-            {
-              "atomType": "Circle",
-              "x": 0.7998,
-              "y": 0.743,
-              "uniqueID": "id-142637",
-              "ioValues": [
-                {
-                  "name": "diameter",
-                  "ioValue": 10
-                }
-              ]
-            },
-            {
-              "atomType": "Input",
-              "x": 0.0187,
-              "y": 0.1136,
-              "uniqueID": "id-142638",
-              "name": "Length",
-              "options": []
-            },
-            {
-              "atomType": "Equation",
-              "x": 0.0807,
-              "y": 0.2161,
-              "uniqueID": "id-142639",
-              "name": "L + \"in screw\"",
-              "ioValues": [
-                {
-                  "name": "L",
-                  "ioValue": 1.5
-                }
-              ],
-              "currentEquation": "L + \"in screw\""
-            },
-            {
-              "atomType": "Equation",
-              "x": 0.1911,
-              "y": 0.8905,
-              "uniqueID": "id-142640",
-              "name": "-1(L*25.4-4)",
-              "ioValues": [
-                {
-                  "name": "L",
-                  "ioValue": 1.5
-                }
-              ],
-              "currentEquation": "-1(L*25.4-4)"
-            }
-          ],
-          "allConnectors": [
-            {
-              "ap2Name": "geometry",
-              "ap1ID": "id-142628",
-              "ap2ID": "id-142630"
-            },
-            {
-              "ap2Name": "Shape 2",
-              "ap1ID": "id-142629",
-              "ap2ID": "id-142631"
-            },
-            {
-              "ap2Name": "Shape 1",
-              "ap1ID": "id-142630",
-              "ap2ID": "id-142631"
-            },
-            {
-              "ap2Name": "geometry",
-              "ap1ID": "id-142630",
-              "ap2ID": "id-142632"
-            },
-            {
-              "ap2Name": "Shape 2",
-              "ap1ID": "id-142631",
-              "ap2ID": "id-142633"
-            },
-            {
-              "ap2Name": "Shape 1",
-              "ap1ID": "id-142632",
-              "ap2ID": "id-142633"
-            },
-            {
-              "ap2Name": "geometry",
-              "ap1ID": "id-142633",
-              "ap2ID": "id-142634"
-            },
-            {
-              "ap2Name": "geometry",
-              "ap1ID": "id-142634",
-              "ap2ID": "id-142635"
-            },
-            {
-              "ap2Name": "number or geometry",
-              "ap1ID": "id-142635",
-              "ap2ID": "id-142627"
-            },
-            {
-              "ap2Name": "L",
-              "ap1ID": "id-142638",
-              "ap2ID": "id-142639"
-            },
-            {
-              "ap2Name": "L",
-              "ap1ID": "id-142638",
-              "ap2ID": "id-142640"
-            },
-            {
-              "ap2Name": "Item Name",
-              "ap1ID": "id-142639",
-              "ap2ID": "id-142634"
-            },
-            {
-              "ap2Name": "height",
-              "ap1ID": "id-142640",
-              "ap2ID": "id-142632"
-            }
-          ],
-          "parentRepo": {
-            "owner": "BarbourSmith",
-            "repoName": "-6-Wood-Screw",
-            "privateRepo": false
-          },
-          "lastReloadedFromGithubAt": 1797791912533,
-          "unitsKey": "MM",
-          "fileTypeVersion": 1,
-          "scaleToProjectUnits": true
-        },
-        {
-          "atomType": "Move",
-          "x": 0.5,
-          "y": 0.2,
-          "uniqueID": "id-142685",
-          "ioValues": [
-            {
-              "name": "geometry",
-              "ioValue": "__GEOMETRY_INPUT__"
-            },
-            {
-              "name": "xDist",
-              "ioValue": 158.5,
-              "currentEquation": "Width/2 - 16"
-            },
-            {
-              "name": "yDist",
-              "ioValue": 134,
-              "currentEquation": "Height/2 - 16"
-            },
-            {
-              "name": "zDist",
-              "ioValue": 19.049999999999997,
-              "currentEquation": "Face_Front"
-            }
-          ]
-        },
-        {
-          "atomType": "Move",
-          "x": 0.5,
-          "y": 0.4,
-          "uniqueID": "id-142691",
-          "ioValues": [
-            {
-              "name": "geometry",
-              "ioValue": "__GEOMETRY_INPUT__"
-            },
-            {
-              "name": "xDist",
-              "ioValue": -158.5,
-              "currentEquation": "16 - Width/2"
-            },
-            {
-              "name": "yDist",
-              "ioValue": 134,
-              "currentEquation": "Height/2 - 16"
-            },
-            {
-              "name": "zDist",
-              "ioValue": 19.049999999999997,
-              "currentEquation": "Face_Front"
-            }
-          ]
-        },
-        {
-          "atomType": "Move",
-          "x": 0.5,
-          "y": 0.6,
-          "uniqueID": "id-142697",
-          "ioValues": [
-            {
-              "name": "geometry",
-              "ioValue": "__GEOMETRY_INPUT__"
-            },
-            {
-              "name": "xDist",
-              "ioValue": -158.5,
-              "currentEquation": "16 - Width/2"
-            },
-            {
-              "name": "yDist",
-              "ioValue": -134,
-              "currentEquation": "16 - Height/2"
-            },
-            {
-              "name": "zDist",
-              "ioValue": 19.049999999999997,
-              "currentEquation": "Face_Front"
-            }
-          ]
-        },
-        {
-          "atomType": "Move",
-          "x": 0.5,
-          "y": 0.8,
-          "uniqueID": "id-142703",
-          "ioValues": [
-            {
-              "name": "geometry",
-              "ioValue": "__GEOMETRY_INPUT__"
-            },
-            {
-              "name": "xDist",
-              "ioValue": 158.5,
-              "currentEquation": "Width/2 - 16"
-            },
-            {
-              "name": "yDist",
-              "ioValue": -134,
-              "currentEquation": "16 - Height/2"
-            },
-            {
-              "name": "zDist",
-              "ioValue": 19.049999999999997,
-              "currentEquation": "Face_Front"
-            }
-          ]
-        },
-        {
-          "atomType": "Assembly",
-          "x": 0.75,
-          "y": 0.5,
-          "uniqueID": "id-142709",
-          "ioValues": [
-            {
-              "name": "makeDisjoint",
-              "ioValue": false
-            },
-            {
-              "name": "Shape 1",
-              "ioValue": "__GEOMETRY_INPUT__"
-            },
-            {
-              "name": "Shape2",
-              "ioValue": "__GEOMETRY_INPUT__"
-            },
-            {
-              "name": "Shape3",
-              "ioValue": "__GEOMETRY_INPUT__"
-            },
-            {
-              "name": "Shape4",
-              "ioValue": "__GEOMETRY_INPUT__"
-            },
-            {
-              "name": "Shape5",
-              "ioValue": "__GEOMETRY_INPUT__"
-            }
-          ]
-        }
-      ],
-      "allConnectors": [
-        {
-          "ap2Name": "geometry",
-          "ap1ID": "id-142641",
-          "ap2ID": "id-142685"
-        },
-        {
-          "ap2Name": "geometry",
-          "ap1ID": "id-142641",
-          "ap2ID": "id-142691"
-        },
-        {
-          "ap2Name": "geometry",
-          "ap1ID": "id-142641",
-          "ap2ID": "id-142697"
-        },
-        {
-          "ap2Name": "geometry",
-          "ap1ID": "id-142641",
-          "ap2ID": "id-142703"
-        },
-        {
-          "ap2Name": "Shape 1",
-          "ap1ID": "id-142685",
-          "ap2ID": "id-142709"
-        },
-        {
-          "ap2Name": "Shape2",
-          "ap1ID": "id-142691",
-          "ap2ID": "id-142709"
-        },
-        {
-          "ap2Name": "Shape3",
-          "ap1ID": "id-142697",
-          "ap2ID": "id-142709"
-        },
-        {
-          "ap2Name": "Shape4",
-          "ap1ID": "id-142703",
-          "ap2ID": "id-142709"
-        },
-        {
-          "ap2Name": "number or geometry",
-          "ap1ID": "id-142709",
-          "ap2ID": "id-142615"
-        }
-      ],
-      "fileTypeVersion": 1
-    },
-    {
       "atomType": "Move",
-      "x": 0.2696,
-      "y": 0.3278,
+      "x": 0.3406,
+      "y": 0.2222,
       "uniqueID": "id-142718",
       "ioValues": [
         {
@@ -4104,8 +3819,8 @@
     },
     {
       "atomType": "Assembly",
-      "x": 0.4117,
-      "y": 0.7137,
+      "x": 0.4472,
+      "y": 0.7042,
       "uniqueID": "id-142724",
       "ioValues": [
         {
@@ -4135,17 +3850,13 @@
         {
           "name": "Shape6",
           "ioValue": "__GEOMETRY_INPUT__"
-        },
-        {
-          "name": "Shape7",
-          "ioValue": "__GEOMETRY_INPUT__"
         }
       ]
     },
     {
       "atomType": "ExtractTag",
       "x": 0.5537,
-      "y": 0.5915,
+      "y": 0.5862,
       "uniqueID": "id-142734",
       "name": "Extract printed, wood, Untagged, Not Keep Out",
       "ioValues": [
@@ -4165,7 +3876,7 @@
     {
       "atomType": "ExtractTag",
       "x": 0.5537,
-      "y": 0.8359,
+      "y": 0.8222,
       "uniqueID": "id-142758",
       "name": "Extract wood",
       "ioValues": [
@@ -4183,8 +3894,8 @@
     },
     {
       "atomType": "CutOrient",
-      "x": 0.6958,
-      "y": 0.8359,
+      "x": 0.6603,
+      "y": 0.9315,
       "uniqueID": "id-142761",
       "name": "Cut Orient",
       "ioValues": [
@@ -4196,7 +3907,7 @@
       "orientations": [
         {
           "downwardFaceIndex": 3,
-          "faceCount": 25,
+          "faceCount": 17,
           "faceNormal": [
             0,
             0,
@@ -4205,7 +3916,7 @@
         },
         {
           "downwardFaceIndex": 4,
-          "faceCount": 25,
+          "faceCount": 17,
           "faceNormal": [
             0,
             0,
@@ -4214,7 +3925,7 @@
         },
         {
           "downwardFaceIndex": 3,
-          "faceCount": 244,
+          "faceCount": 228,
           "faceNormal": [
             0,
             0,
@@ -4226,8 +3937,8 @@
     },
     {
       "atomType": "CutLayout",
-      "x": 0.8379,
-      "y": 0.8109,
+      "x": 0.7669,
+      "y": 0.6777,
       "uniqueID": "id-142764",
       "name": "Cut Layout",
       "ioValues": [
@@ -4260,15 +3971,15 @@
       "placements": [
         [
           {
-            "id": 1,
-            "rotate": 180,
+            "id": 2,
+            "rotate": 0,
             "translate": {
               "x": 155.5,
               "y": 180
             }
           },
           {
-            "id": 0,
+            "id": 1,
             "rotate": 0,
             "translate": {
               "x": 466.4900207519531,
@@ -4276,7 +3987,7 @@
             }
           },
           {
-            "id": 2,
+            "id": 0,
             "rotate": 180,
             "translate": {
               "x": 777.489990234375,
@@ -4289,8 +4000,8 @@
     },
     {
       "atomType": "GitHubMolecule",
-      "x": 0.787,
-      "y": 0.291,
+      "x": 0.6603,
+      "y": 0.8038,
       "uniqueID": "id-142858",
       "name": "Cross-Section",
       "ioValues": [
@@ -4552,8 +4263,8 @@
     },
     {
       "atomType": "Readme",
-      "x": 0.3,
-      "y": 0.9,
+      "x": 0.1275,
+      "y": 0.1333,
       "uniqueID": "id-142892",
       "name": "README",
       "ioValues": [
@@ -4564,6 +4275,45 @@
       ],
       "readMeText": "# Aperture Heater Vent Cover\n\nA replacement for a 12 × 8 in sidewall heating register. Instead of louvers it has a rotary damper: twelve spiral slots in a plywood face plate line up with matching slots in a 3D-printed rotor behind it. Turn the knob 15° and the rotor's spokes slide across the slots and close the vent. Turn it back to open them.\n\nOpen area is about 17,500 mm² (27 in²), roughly the cross-section of the 6 in round duct that usually feeds a 12 × 8 boot.\n\n## Parts\n\n| Part | Made by | Qty |\n|---|---|---|\n| Face Plate | CNC, 1/4 in plywood | 1 |\n| Spacer Frame | CNC, 1/4 in plywood | 2, stacked |\n| Rotor | 3D printed, PETG or ASA | 1 |\n| Knob | 3D printed, PETG or ASA | 1 |\n| M3 × 20 mm bolt, threads straight into the knob | bought | 1 |\n| #6 × 1-1/2 in flat-head wood screw (brass looks best) | bought | 4 |\n\n## Inputs\n\n- **Width** (349 mm): fits between the baseboards on either side of the old register. Measure that gap and subtract about 1 mm.\n- **Height** (300 mm): the cover sits on the floor and covers the old register's outline.\n- **Ply** (6.35 mm): plywood thickness. Measure your sheet; 1/4 in plywood is often 5.5 to 6 mm.\n- **Slots** (12): number of spiral slots. The damper closes at 180 / Slots degrees.\n- **Damper** (0 to 15): previews the damper; 0 is open, 15 is closed.\n\n## Making it\n\n1. **Cut** the face and two spacers from one 2 × 4 ft sheet (Cut Layout at the top level) with a 1/4 in bit. The slot corners are rounded to suit it. Countersink the face's four corner holes by hand.\n2. **Print the Rotor** flat, front face down, so the hex socket is on the bed. With its stop tab it is 254 mm long, so angle it on a 256 mm bed. Use PETG or ASA: register air can reach 50 to 60 °C, which softens PLA.\n3. **Print the Knob** fin-down, with tree supports under the dial.\n4. **Glue** the two spacers together with their notches lined up, then glue the stack to the back of the face.\n5. **Fit the damper.** Push the knob's stem through the face from the front. From the back, set the rotor's hex socket onto the stem with its tab in the notch, then drive the M3 bolt through the rotor hub into the knob. Stop when the knob turns with light friction.\n6. **Mount** with the four corner screws, into the boot flange or studs, or into drywall anchors.\n\nThe References molecule holds the photos and the 3D scan of the old register, leveled and squared, plus an assembly that places the cover on the scanned wall. It only computes when you open it.",
       "global": true
+    },
+    {
+      "atomType": "Gcode",
+      "x": 0.8734,
+      "y": 0.6794,
+      "uniqueID": "id-142908",
+      "ioValues": [
+        {
+          "name": "geometry",
+          "ioValue": "__GEOMETRY_INPUT__"
+        },
+        {
+          "name": "Tool Size",
+          "ioValue": 6.35
+        },
+        {
+          "name": "Passes",
+          "ioValue": 2
+        },
+        {
+          "name": "Speed",
+          "ioValue": 1500
+        },
+        {
+          "name": "Spindle RPM",
+          "ioValue": 20000
+        },
+        {
+          "name": "Cut Through",
+          "ioValue": 0.5
+        },
+        {
+          "name": "Part Name",
+          "ioValue": "Vent Cover Plywood",
+          "currentEquation": "Vent Cover Plywood"
+        }
+      ],
+      "partName": "Heater_Vent_Cover",
+      "sortDirection": "Left"
     }
   ],
   "allConnectors": [
@@ -4578,11 +4328,6 @@
       "ap2ID": "id-141939"
     },
     {
-      "ap2Name": "Width",
-      "ap1ID": "id-141815",
-      "ap2ID": "id-142613"
-    },
-    {
       "ap2Name": "Height",
       "ap1ID": "id-141818",
       "ap2ID": "id-141885"
@@ -4591,11 +4336,6 @@
       "ap2Name": "Height",
       "ap1ID": "id-141818",
       "ap2ID": "id-141939"
-    },
-    {
-      "ap2Name": "Height",
-      "ap1ID": "id-141818",
-      "ap2ID": "id-142613"
     },
     {
       "ap2Name": "Thickness",
@@ -4673,11 +4413,6 @@
       "ap2ID": "id-142724"
     },
     {
-      "ap2Name": "Shape6",
-      "ap1ID": "id-142613",
-      "ap2ID": "id-142724"
-    },
-    {
       "ap2Name": "Shape2",
       "ap1ID": "id-142718",
       "ap2ID": "id-142724"
@@ -4716,6 +4451,11 @@
       "ap2Name": "geometry",
       "ap1ID": "id-142761",
       "ap2ID": "id-142764"
+    },
+    {
+      "ap2Name": "geometry",
+      "ap1ID": "id-142764",
+      "ap2ID": "id-142908"
     }
   ],
   "unitsKey": "MM",

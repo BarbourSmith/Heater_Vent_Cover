@@ -3,5 +3,4 @@
  |Part|Number Needed|Price|Source| 
  |----|----------|-----|-----|
 |20mm M3 Bolt|1|$0.00||
-|1.5in screw|4|$0.00||
-|Total: |5|$0.00| |
+|Total: |1|$0.00| |
