@@ -4,6 +4,15 @@
 
 ![](/project.png)
 
+## Inputs
+
+- **Width** (number)
+- **Height** (number)
+- **Ply** (number)
+- **Slots** (number)
+- **Damper** (number)
+
+
 
 
  

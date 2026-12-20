@@ -4,6 +4,28 @@
   "y": 0,
   "uniqueID": "id-141790",
   "name": "Heater_Vent_Cover",
+  "ioValues": [
+    {
+      "name": "Width",
+      "ioValue": 349
+    },
+    {
+      "name": "Height",
+      "ioValue": 300
+    },
+    {
+      "name": "Ply",
+      "ioValue": 12
+    },
+    {
+      "name": "Slots",
+      "ioValue": 12
+    },
+    {
+      "name": "Damper",
+      "ioValue": 0
+    }
+  ],
   "topLevel": true,
   "allAtoms": [
     {
@@ -136,9 +158,340 @@
         }
       ],
       "fileTypeVersion": 1
+    },
+    {
+      "atomType": "Input",
+      "x": 0.0187,
+      "y": 0.1136,
+      "uniqueID": "id-141815",
+      "name": "Width",
+      "type": "number",
+      "options": []
+    },
+    {
+      "atomType": "Input",
+      "x": 0.0187,
+      "y": 0.1818,
+      "uniqueID": "id-141818",
+      "name": "Height",
+      "type": "number",
+      "options": []
+    },
+    {
+      "atomType": "Input",
+      "x": 0.0187,
+      "y": 0.25,
+      "uniqueID": "id-141821",
+      "name": "Ply",
+      "type": "number",
+      "options": []
+    },
+    {
+      "atomType": "Input",
+      "x": 0.0187,
+      "y": 0.3182,
+      "uniqueID": "id-141824",
+      "name": "Slots",
+      "type": "number",
+      "options": []
+    },
+    {
+      "atomType": "Input",
+      "x": 0.0187,
+      "y": 0.3863,
+      "uniqueID": "id-141827",
+      "name": "Damper",
+      "type": "number",
+      "options": []
+    },
+    {
+      "atomType": "Molecule",
+      "x": 0.3,
+      "y": 0.2,
+      "uniqueID": "id-141830",
+      "name": "Rosette Slots",
+      "ioValues": [
+        {
+          "name": "Slots",
+          "ioValue": 12
+        },
+        {
+          "name": "Inner_Radius",
+          "ioValue": 34
+        },
+        {
+          "name": "Outer_Radius",
+          "ioValue": 117
+        },
+        {
+          "name": "Sweep",
+          "ioValue": 45
+        },
+        {
+          "name": "Corner_Radius",
+          "ioValue": 3.3
+        }
+      ],
+      "topLevel": false,
+      "allAtoms": [
+        {
+          "atomType": "Output",
+          "x": 0.98,
+          "y": 0.5,
+          "uniqueID": "id-141832",
+          "ioValues": [
+            {
+              "name": "number or geometry",
+              "ioValue": "__GEOMETRY_INPUT__"
+            }
+          ]
+        },
+        {
+          "atomType": "Input",
+          "x": 0.0187,
+          "y": 0.1136,
+          "uniqueID": "id-141834",
+          "name": "Slots",
+          "type": "number",
+          "options": []
+        },
+        {
+          "atomType": "Input",
+          "x": 0.0187,
+          "y": 0.1818,
+          "uniqueID": "id-141837",
+          "name": "Inner_Radius",
+          "type": "number",
+          "options": []
+        },
+        {
+          "atomType": "Input",
+          "x": 0.0187,
+          "y": 0.25,
+          "uniqueID": "id-141840",
+          "name": "Outer_Radius",
+          "type": "number",
+          "options": []
+        },
+        {
+          "atomType": "Input",
+          "x": 0.0187,
+          "y": 0.3182,
+          "uniqueID": "id-141843",
+          "name": "Sweep",
+          "type": "number",
+          "options": []
+        },
+        {
+          "atomType": "Input",
+          "x": 0.0187,
+          "y": 0.3863,
+          "uniqueID": "id-141846",
+          "name": "Corner_Radius",
+          "type": "number",
+          "options": []
+        },
+        {
+          "atomType": "Code",
+          "x": 0.4,
+          "y": 0.5,
+          "uniqueID": "id-141849",
+          "ioValues": [
+            {
+              "name": "innerRadius",
+              "ioValue": 34
+            },
+            {
+              "name": "outerRadius",
+              "ioValue": 117
+            },
+            {
+              "name": "sweep",
+              "ioValue": 45
+            },
+            {
+              "name": "slotAngle",
+              "ioValue": 13.5,
+              "currentEquation": "162/Slots"
+            },
+            {
+              "name": "cornerRadius",
+              "ioValue": 3.3
+            },
+            {
+              "name": "segments",
+              "ioValue": 6
+            }
+          ],
+          "interpreterVersion": 1,
+          "code": "/**\n * One spiral slot of the vent cover's rosette (used by the Face Plate and the Rotor).\n * The slot lies between two spirals that turn `sweep` degrees from innerRadius to\n * outerRadius, `slotAngle` degrees apart, closed by arcs centered on the rosette.\n * All four corners are rounded with cornerRadius, tangent to the spiral and the end arc,\n * so a CNC bit of that radius cuts the shape exactly. Centered on angle 0;\n * a RotatePattern repeats it around the rosette.\n */\nfunction run(\n  innerRadius: number = 34, // mm, where the slots start\n  outerRadius: number = 117, // mm, where the slots end\n  sweep: number = 45, // degrees the slot turns from its inner to its outer end\n  slotAngle: number = 13.5, // angular width of the slot, degrees\n  cornerRadius: number = 3.3, // mm, at least the CNC bit radius\n  segments: number = 6, // Bezier segments per spiral side\n): Assembly {\n  const rad = Math.PI / 180;\n  const k = (sweep * rad) / (outerRadius - innerRadius);\n  const half = (slotAngle * rad) / 2;\n  // angle of a slot side at radius r: side +1 is the leading edge, -1 the trailing, 0 the centerline\n  const theta = (r: number, side: number) => k * (r - innerRadius) + side * half;\n  const P = (r: number, side: number) => {\n    const t = theta(r, side);\n    return [r * Math.cos(t), r * Math.sin(t)];\n  };\n  const dP = (r: number, side: number) => {\n    const t = theta(r, side);\n    return [Math.cos(t) - r * k * Math.sin(t), Math.sin(t) + r * k * Math.cos(t)];\n  };\n  const dist = (a: number[], b: number[]) => Math.hypot(a[0] - b[0], a[1] - b[1]);\n  // nearest point on a side spiral to q, searched around radius r0\n  const closest = (q: number[], side: number, r0: number) => {\n    let lo = r0 - 4 * cornerRadius, hi = r0 + 4 * cornerRadius;\n    for (let i = 0; i < 100; i++) {\n      const m1 = lo + (hi - lo) / 3, m2 = hi - (hi - lo) / 3;\n      if (dist(q, P(m1, side)) < dist(q, P(m2, side))) hi = m2; else lo = m1;\n    }\n    const r = (lo + hi) / 2;\n    return { r, d: dist(q, P(r, side)) };\n  };\n  // fillet where an end arc (radius rEnd) meets a side; inward is +1 at the inner end, -1 at the outer end\n  const corner = (rEnd: number, inward: number, side: number) => {\n    const rc = rEnd + inward * cornerRadius;\n    let a = theta(rc, side), b = theta(rc, 0);\n    const center = (phi: number) => [rc * Math.cos(phi), rc * Math.sin(phi)];\n    for (let i = 0; i < 100; i++) {\n      const m = (a + b) / 2;\n      if (closest(center(m), side, rc).d < cornerRadius) a = m; else b = m;\n    }\n    const phi = (a + b) / 2;\n    const c = center(phi);\n    const onSide = closest(c, side, rc);\n    const tSide = P(onSide.r, side);\n    const tEnd = [rEnd * Math.cos(phi), rEnd * Math.sin(phi)];\n    const bx = tSide[0] - c[0] + (tEnd[0] - c[0]), by = tSide[1] - c[1] + (tEnd[1] - c[1]);\n    const bl = Math.hypot(bx, by);\n    const mid = [c[0] + (cornerRadius * bx) / bl, c[1] + (cornerRadius * by) / bl];\n    return { phi, rSide: onSide.r, tSide, tEnd, mid };\n  };\n  const iA = corner(innerRadius, 1, 1), iB = corner(innerRadius, 1, -1);\n  const oA = corner(outerRadius, -1, 1), oB = corner(outerRadius, -1, -1);\n  const arcMid = (r: number, p1: number, p2: number) => [r * Math.cos((p1 + p2) / 2), r * Math.sin((p1 + p2) / 2)];\n  // a spiral side as cubic Beziers matching the spiral's slope at each end, from radius r0 to r1\n  const side = (pen: any, s: number, r0: number, r1: number) => {\n    for (let i = 1; i <= segments; i++) {\n      const a = r0 + ((r1 - r0) * (i - 1)) / segments, b = r0 + ((r1 - r0) * i) / segments;\n      const h = (b - a) / 3;\n      const pa = P(a, s), pb = P(b, s), da = dP(a, s), db = dP(b, s);\n      pen = pen.cubicBezierCurveTo(pb, [pa[0] + h * da[0], pa[1] + h * da[1]], [pb[0] - h * db[0], pb[1] - h * db[1]]);\n    }\n    return pen;\n  };\n  let pen = replicad\n    .draw(oB.tEnd)\n    .threePointArcTo(oA.tEnd, arcMid(outerRadius, oB.phi, oA.phi)) // outer end\n    .threePointArcTo(oA.tSide, oA.mid);\n  pen = side(pen, 1, oA.rSide, iA.rSide); // leading edge, inward\n  pen = pen\n    .threePointArcTo(iA.tEnd, iA.mid)\n    .threePointArcTo(iB.tEnd, arcMid(innerRadius, iA.phi, iB.phi)) // inner end\n    .threePointArcTo(iB.tSide, iB.mid);\n  pen = side(pen, -1, iB.rSide, oB.rSide); // trailing edge, outward\n  const outline = pen.threePointArcTo(oB.tEnd, oB.mid).close();\n  return new Assembly({ geometry: outline, tags: [\"rosette slot\"] });\n}\n",
+          "compiledCode": "\"use strict\";\n/**\n * One spiral slot of the vent cover's rosette (used by the Face Plate and the Rotor).\n * The slot lies between two spirals that turn `sweep` degrees from innerRadius to\n * outerRadius, `slotAngle` degrees apart, closed by arcs centered on the rosette.\n * All four corners are rounded with cornerRadius, tangent to the spiral and the end arc,\n * so a CNC bit of that radius cuts the shape exactly. Centered on angle 0;\n * a RotatePattern repeats it around the rosette.\n */\nfunction run(innerRadius = 34, // mm, where the slots start\nouterRadius = 117, // mm, where the slots end\nsweep = 45, // degrees the slot turns from its inner to its outer end\nslotAngle = 13.5, // angular width of the slot, degrees\ncornerRadius = 3.3, // mm, at least the CNC bit radius\nsegments = 6) {\n    const rad = Math.PI / 180;\n    const k = (sweep * rad) / (outerRadius - innerRadius);\n    const half = (slotAngle * rad) / 2;\n    // angle of a slot side at radius r: side +1 is the leading edge, -1 the trailing, 0 the centerline\n    const theta = (r, side) => k * (r - innerRadius) + side * half;\n    const P = (r, side) => {\n        const t = theta(r, side);\n        return [r * Math.cos(t), r * Math.sin(t)];\n    };\n    const dP = (r, side) => {\n        const t = theta(r, side);\n        return [Math.cos(t) - r * k * Math.sin(t), Math.sin(t) + r * k * Math.cos(t)];\n    };\n    const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);\n    // nearest point on a side spiral to q, searched around radius r0\n    const closest = (q, side, r0) => {\n        let lo = r0 - 4 * cornerRadius, hi = r0 + 4 * cornerRadius;\n        for (let i = 0; i < 100; i++) {\n            const m1 = lo + (hi - lo) / 3, m2 = hi - (hi - lo) / 3;\n            if (dist(q, P(m1, side)) < dist(q, P(m2, side)))\n                hi = m2;\n            else\n                lo = m1;\n        }\n        const r = (lo + hi) / 2;\n        return { r, d: dist(q, P(r, side)) };\n    };\n    // fillet where an end arc (radius rEnd) meets a side; inward is +1 at the inner end, -1 at the outer end\n    const corner = (rEnd, inward, side) => {\n        const rc = rEnd + inward * cornerRadius;\n        let a = theta(rc, side), b = theta(rc, 0);\n        const center = (phi) => [rc * Math.cos(phi), rc * Math.sin(phi)];\n        for (let i = 0; i < 100; i++) {\n            const m = (a + b) / 2;\n            if (closest(center(m), side, rc).d < cornerRadius)\n                a = m;\n            else\n                b = m;\n        }\n        const phi = (a + b) / 2;\n        const c = center(phi);\n        const onSide = closest(c, side, rc);\n        const tSide = P(onSide.r, side);\n        const tEnd = [rEnd * Math.cos(phi), rEnd * Math.sin(phi)];\n        const bx = tSide[0] - c[0] + (tEnd[0] - c[0]), by = tSide[1] - c[1] + (tEnd[1] - c[1]);\n        const bl = Math.hypot(bx, by);\n        const mid = [c[0] + (cornerRadius * bx) / bl, c[1] + (cornerRadius * by) / bl];\n        return { phi, rSide: onSide.r, tSide, tEnd, mid };\n    };\n    const iA = corner(innerRadius, 1, 1), iB = corner(innerRadius, 1, -1);\n    const oA = corner(outerRadius, -1, 1), oB = corner(outerRadius, -1, -1);\n    const arcMid = (r, p1, p2) => [r * Math.cos((p1 + p2) / 2), r * Math.sin((p1 + p2) / 2)];\n    // a spiral side as cubic Beziers matching the spiral's slope at each end, from radius r0 to r1\n    const side = (pen, s, r0, r1) => {\n        for (let i = 1; i <= segments; i++) {\n            const a = r0 + ((r1 - r0) * (i - 1)) / segments, b = r0 + ((r1 - r0) * i) / segments;\n            const h = (b - a) / 3;\n            const pa = P(a, s), pb = P(b, s), da = dP(a, s), db = dP(b, s);\n            pen = pen.cubicBezierCurveTo(pb, [pa[0] + h * da[0], pa[1] + h * da[1]], [pb[0] - h * db[0], pb[1] - h * db[1]]);\n        }\n        return pen;\n    };\n    let pen = replicad\n        .draw(oB.tEnd)\n        .threePointArcTo(oA.tEnd, arcMid(outerRadius, oB.phi, oA.phi)) // outer end\n        .threePointArcTo(oA.tSide, oA.mid);\n    pen = side(pen, 1, oA.rSide, iA.rSide); // leading edge, inward\n    pen = pen\n        .threePointArcTo(iA.tEnd, iA.mid)\n        .threePointArcTo(iB.tEnd, arcMid(innerRadius, iA.phi, iB.phi)) // inner end\n        .threePointArcTo(iB.tSide, iB.mid);\n    pen = side(pen, -1, iB.rSide, oB.rSide); // trailing edge, outward\n    const outline = pen.threePointArcTo(oB.tEnd, oB.mid).close();\n    return new Assembly({ geometry: outline, tags: [\"rosette slot\"] });\n}\n"
+        },
+        {
+          "atomType": "GitHubMolecule",
+          "x": 0.65,
+          "y": 0.5,
+          "uniqueID": "id-141870",
+          "name": "RotatePattern",
+          "ioValues": [
+            {
+              "name": "Shape",
+              "ioValue": "__GEOMETRY_INPUT__"
+            },
+            {
+              "name": "Number",
+              "ioValue": 12
+            },
+            {
+              "name": "Angle",
+              "ioValue": 30,
+              "currentEquation": "360/Slots"
+            }
+          ],
+          "topLevel": false,
+          "allAtoms": [
+            {
+              "atomType": "Output",
+              "x": 1,
+              "y": 0.5,
+              "uniqueID": "id-141865",
+              "ioValues": [
+                {
+                  "name": "number or geometry",
+                  "ioValue": "__GEOMETRY_INPUT__"
+                }
+              ]
+            },
+            {
+              "atomType": "Input",
+              "x": 0.0187,
+              "y": 0.1136,
+              "uniqueID": "id-141866",
+              "name": "Shape",
+              "type": "geometry",
+              "options": []
+            },
+            {
+              "atomType": "Input",
+              "x": 0.0187,
+              "y": 0.1818,
+              "uniqueID": "id-141867",
+              "name": "Number",
+              "options": []
+            },
+            {
+              "atomType": "Input",
+              "x": 0.0187,
+              "y": 0.25,
+              "uniqueID": "id-141868",
+              "name": "Angle",
+              "options": []
+            },
+            {
+              "atomType": "Code",
+              "x": 0.6,
+              "y": 0.4,
+              "uniqueID": "id-141869",
+              "ioValues": [
+                {
+                  "name": "shape",
+                  "ioValue": "__GEOMETRY_INPUT__"
+                },
+                {
+                  "name": "count",
+                  "ioValue": 12
+                },
+                {
+                  "name": "angle",
+                  "ioValue": 30
+                }
+              ],
+              "interpreterVersion": 1,
+              "code": "function run(\n  shape: Assembly,\n  count: number = 3,\n  angle: number = 20,\n) {\n  const axis: [number, number, number] = [0, 0, 1];\n  const center: [number, number, number] = [0, 0, 0];\n  const center2D: [number, number] = [center[0], center[1]];\n  const anglePerCopy = angle;\n  const shapesArray: Assembly[] = [];\n\n  for (let i = 0; i < count; i++) {\n    const rotationAngle = anglePerCopy * i;\n\n    const rotatedAssembly = new Assembly(shape).onLeafs((leaf) => {\n      if (leaf.is2D()) {\n        // For 2D shapes, rotating about the plane normal is done entirely\n        // within the plane. Do NOT also pivot the plane or the rotation doubles.\n        leaf.geometry = leaf.geometry.clone().rotate(rotationAngle, center2D);\n      } else {\n        leaf.geometry = leaf.geometry.clone().rotate(rotationAngle, center, axis);\n      }\n      return leaf;\n    });\n\n    shapesArray.push(rotatedAssembly);\n  }\n\n  return shapesArray;\n}",
+              "compiledCode": "\"use strict\";\nfunction run(shape, count = 3, angle = 20) {\n    const axis = [0, 0, 1];\n    const center = [0, 0, 0];\n    const center2D = [center[0], center[1]];\n    const anglePerCopy = angle;\n    const shapesArray = [];\n    for (let i = 0; i < count; i++) {\n        const rotationAngle = anglePerCopy * i;\n        const rotatedAssembly = new Assembly(shape).onLeafs((leaf) => {\n            if (leaf.is2D()) {\n                // For 2D shapes, rotating about the plane normal is done entirely\n                // within the plane. Do NOT also pivot the plane or the rotation doubles.\n                leaf.geometry = leaf.geometry.clone().rotate(rotationAngle, center2D);\n            }\n            else {\n                leaf.geometry = leaf.geometry.clone().rotate(rotationAngle, center, axis);\n            }\n            return leaf;\n        });\n        shapesArray.push(rotatedAssembly);\n    }\n    return shapesArray;\n}\n"
+            }
+          ],
+          "allConnectors": [
+            {
+              "ap2Name": "shape",
+              "ap1ID": "id-141866",
+              "ap2ID": "id-141869"
+            },
+            {
+              "ap2Name": "count",
+              "ap1ID": "id-141867",
+              "ap2ID": "id-141869"
+            },
+            {
+              "ap2Name": "angle",
+              "ap1ID": "id-141868",
+              "ap2ID": "id-141869"
+            },
+            {
+              "ap2Name": "number or geometry",
+              "ap1ID": "id-141869",
+              "ap2ID": "id-141865"
+            }
+          ],
+          "parentRepo": {
+            "owner": "BarbourSmith",
+            "repoName": "RotatePattern",
+            "privateRepo": false,
+            "dateModified": "2026-09-11T21:25:18Z"
+          },
+          "lastReloadedFromGithubAt": 1797791552699,
+          "unitsKey": "Inches",
+          "fileTypeVersion": 1,
+          "scaleToProjectUnits": true
+        }
+      ],
+      "allConnectors": [
+        {
+          "ap2Name": "Number",
+          "ap1ID": "id-141834",
+          "ap2ID": "id-141870"
+        },
+        {
+          "ap2Name": "innerRadius",
+          "ap1ID": "id-141837",
+          "ap2ID": "id-141849"
+        },
+        {
+          "ap2Name": "outerRadius",
+          "ap1ID": "id-141840",
+          "ap2ID": "id-141849"
+        },
+        {
+          "ap2Name": "sweep",
+          "ap1ID": "id-141843",
+          "ap2ID": "id-141849"
+        },
+        {
+          "ap2Name": "cornerRadius",
+          "ap1ID": "id-141846",
+          "ap2ID": "id-141849"
+        },
+        {
+          "ap2Name": "Shape",
+          "ap1ID": "id-141849",
+          "ap2ID": "id-141870"
+        },
+        {
+          "ap2Name": "number or geometry",
+          "ap1ID": "id-141870",
+          "ap2ID": "id-141832"
+        }
+      ],
+      "fileTypeVersion": 1
     }
   ],
-  "allConnectors": [],
+  "allConnectors": [
+    {
+      "ap2Name": "Slots",
+      "ap1ID": "id-141824",
+      "ap2ID": "id-141830"
+    }
+  ],
   "unitsKey": "MM",
   "fileTypeVersion": 1,
   "filetypeVersion": 1
