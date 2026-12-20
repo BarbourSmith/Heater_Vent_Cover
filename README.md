@@ -15,5 +15,41 @@
 
 
 
- 
+ # Aperture Heater Vent Cover
+
+A replacement for a 12 × 8 in sidewall heating register. Instead of louvers it has a rotary damper: twelve spiral slots in a plywood face plate line up with matching slots in a 3D-printed rotor behind it. Turn the knob 15° and the rotor's spokes slide across the slots and close the vent. Turn it back to open them.
+
+Open area is about 17,500 mm² (27 in²), roughly the cross-section of the 6 in round duct that usually feeds a 12 × 8 boot.
+
+## Parts
+
+| Part | Made by | Qty |
+|---|---|---|
+| Face Plate | CNC, 1/4 in plywood | 1 |
+| Spacer Frame | CNC, 1/4 in plywood | 2, stacked |
+| Rotor | 3D printed, PETG or ASA | 1 |
+| Knob | 3D printed, PETG or ASA | 1 |
+| M3 × 20 mm bolt, threads straight into the knob | bought | 1 |
+| #6 × 1-1/2 in flat-head wood screw (brass looks best) | bought | 4 |
+
+## Inputs
+
+- **Width** (349 mm): fits between the baseboards on either side of the old register. Measure that gap and subtract about 1 mm.
+- **Height** (300 mm): the cover sits on the floor and covers the old register's outline.
+- **Ply** (6.35 mm): plywood thickness. Measure your sheet; 1/4 in plywood is often 5.5 to 6 mm.
+- **Slots** (12): number of spiral slots. The damper closes at 180 / Slots degrees.
+- **Damper** (0 to 15): previews the damper; 0 is open, 15 is closed.
+
+## Making it
+
+1. **Cut** the face and two spacers from one 2 × 4 ft sheet (Cut Layout at the top level) with a 1/4 in bit. The slot corners are rounded to suit it. Countersink the face's four corner holes by hand.
+2. **Print the Rotor** flat, front face down, so the hex socket is on the bed. With its stop tab it is 254 mm long, so angle it on a 256 mm bed. Use PETG or ASA: register air can reach 50 to 60 °C, which softens PLA.
+3. **Print the Knob** fin-down, with tree supports under the dial.
+4. **Glue** the two spacers together with their notches lined up, then glue the stack to the back of the face.
+5. **Fit the damper.** Push the knob's stem through the face from the front. From the back, set the rotor's hex socket onto the stem with its tab in the notch, then drive the M3 bolt through the rotor hub into the knob. Stop when the knob turns with light friction.
+6. **Mount** with the four corner screws, into the boot flange or studs, or into drywall anchors.
+
+The References molecule holds the photos and the 3D scan of the old register, leveled and squared, plus an assembly that places the cover on the scanned wall. It only computes when you open it.
+
+
 
