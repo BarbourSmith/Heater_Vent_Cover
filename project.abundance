@@ -621,8 +621,8 @@
         },
         {
           "name": "Standoff",
-          "ioValue": 12.7,
-          "currentEquation": "2*Ply"
+          "ioValue": 6.35,
+          "currentEquation": "Ply"
         }
       ],
       "topLevel": false,
@@ -842,7 +842,7 @@
             },
             {
               "name": "zDist",
-              "ioValue": 12.7
+              "ioValue": 6.35
             }
           ]
         },
@@ -1260,8 +1260,8 @@
             },
             {
               "name": "Standoff",
-              "ioValue": 12.7,
-              "currentEquation": "2*Ply"
+              "ioValue": 6.35,
+              "currentEquation": "Ply"
             }
           ],
           "topLevel": false,
@@ -1634,7 +1634,7 @@
                 },
                 {
                   "name": "zDist",
-                  "ioValue": 12.399999999999999,
+                  "ioValue": 6.05,
                   "currentEquation": "Standoff - 0.3"
                 }
               ]
@@ -1752,8 +1752,8 @@
             },
             {
               "name": "Face_Front",
-              "ioValue": 19.249999999999996,
-              "currentEquation": "3*Ply + 0.2"
+              "ioValue": 12.899999999999999,
+              "currentEquation": "2*Ply + 0.2"
             }
           ],
           "topLevel": false,
@@ -2258,7 +2258,7 @@
                 },
                 {
                   "name": "zDist",
-                  "ioValue": 19.249999999999996
+                  "ioValue": 12.899999999999999
                 }
               ]
             },
@@ -2912,8 +2912,8 @@
             },
             {
               "name": "zDist",
-              "ioValue": 4.399999999999999,
-              "currentEquation": "2*Ply - 8.3"
+              "ioValue": -1.950000000000001,
+              "currentEquation": "Ply - 8.3"
             }
           ]
         },
@@ -3056,8 +3056,8 @@
                 },
                 {
                   "name": "zDist",
-                  "ioValue": 12.7,
-                  "currentEquation": "2*Ply"
+                  "ioValue": 6.35,
+                  "currentEquation": "Ply"
                 }
               ]
             },
@@ -3511,8 +3511,8 @@
             },
             {
               "name": "Depth",
-              "ioValue": 12.7,
-              "currentEquation": "2*Ply"
+              "ioValue": 6.35,
+              "currentEquation": "Ply"
             },
             {
               "name": "Travel",
@@ -3701,7 +3701,7 @@
                 },
                 {
                   "name": "height",
-                  "ioValue": 12.7
+                  "ioValue": 6.35
                 }
               ]
             }
@@ -3794,30 +3794,6 @@
       "fileTypeVersion": 1
     },
     {
-      "atomType": "Move",
-      "x": 0.3406,
-      "y": 0.2222,
-      "uniqueID": "id-142718",
-      "ioValues": [
-        {
-          "name": "geometry",
-          "ioValue": "__GEOMETRY_INPUT__"
-        },
-        {
-          "name": "xDist",
-          "ioValue": 0
-        },
-        {
-          "name": "yDist",
-          "ioValue": 0
-        },
-        {
-          "name": "zDist",
-          "ioValue": 6.35
-        }
-      ]
-    },
-    {
       "atomType": "Assembly",
       "x": 0.4472,
       "y": 0.7042,
@@ -3845,10 +3821,6 @@
         },
         {
           "name": "Shape5",
-          "ioValue": "__GEOMETRY_INPUT__"
-        },
-        {
-          "name": "Shape6",
           "ioValue": "__GEOMETRY_INPUT__"
         }
       ]
@@ -3915,15 +3887,6 @@
           ]
         },
         {
-          "downwardFaceIndex": 4,
-          "faceCount": 17,
-          "faceNormal": [
-            0,
-            0,
-            1
-          ]
-        },
-        {
           "downwardFaceIndex": 3,
           "faceCount": 228,
           "faceNormal": [
@@ -3933,7 +3896,7 @@
           ]
         }
       ],
-      "orientationsForHashed": 3
+      "orientationsForHashed": 2
     },
     {
       "atomType": "CutLayout",
@@ -3971,27 +3934,19 @@
       "placements": [
         [
           {
-            "id": 2,
-            "rotate": 0,
+            "id": 1,
+            "rotate": 180,
             "translate": {
               "x": 155.5,
               "y": 180
             }
           },
           {
-            "id": 1,
-            "rotate": 0,
-            "translate": {
-              "x": 466.4900207519531,
-              "y": 180
-            }
-          },
-          {
             "id": 0,
-            "rotate": 180,
+            "rotate": 270,
             "translate": {
-              "x": 777.489990234375,
-              "y": 180
+              "x": 491,
+              "y": 155.5
             }
           }
         ]
@@ -4273,7 +4228,7 @@
           "ioValue": "__GEOMETRY_INPUT__"
         }
       ],
-      "readMeText": "# Aperture Heater Vent Cover\n\nA replacement for a 12 × 8 in sidewall heating register. Instead of louvers it has a rotary damper: twelve spiral slots in a plywood face plate line up with matching slots in a 3D-printed rotor behind it. Turn the knob 15° and the rotor's spokes slide across the slots and close the vent. Turn it back to open them.\n\nOpen area is about 17,500 mm² (27 in²), roughly the cross-section of the 6 in round duct that usually feeds a 12 × 8 boot.\n\n## Parts\n\n| Part | Made by | Qty |\n|---|---|---|\n| Face Plate | CNC, 1/4 in plywood | 1 |\n| Spacer Frame | CNC, 1/4 in plywood | 2, stacked |\n| Rotor | 3D printed, PETG or ASA | 1 |\n| Knob | 3D printed, PETG or ASA | 1 |\n| M3 × 20 mm bolt, threads straight into the knob | bought | 1 |\n\n## Inputs\n\n- **Width** (349 mm): fits between the baseboards on either side of the old register. Measure that gap and subtract about 1 mm.\n- **Height** (300 mm): the cover sits on the floor and covers the old register's outline.\n- **Ply** (6.35 mm): plywood thickness. Measure your sheet; 1/4 in plywood is often 5.5 to 6 mm.\n- **Slots** (12): number of spiral slots. The damper closes at 180 / Slots degrees.\n- **Damper** (0 to 15): previews the damper; 0 is open, 15 is closed.\n\n## Files\n\n- **Vent Cover Plywood.gcode** (the Gcode atom at the top level): Maslow G-code for the face and both spacers on one 2 × 4 ft sheet, origin at the sheet's center. 1/4 in bit, two passes, 0.5 mm below the sheet.\n- **Vent Cover Rotor.step** and **Vent Cover Knob.step** (Rotary Damper / Print Files): the printed parts, already turned over for printing.\n\n## Making it\n\n1. **Cut** the face and two spacers with the G-code and a 1/4 in bit. The slot corners are rounded to suit it.\n2. **Print the Rotor** front face down, as exported, so the hex socket is on the bed. With its stop tab it is 254 mm long, so angle it on a 256 mm bed. Use PETG or ASA: register air can reach 50 to 60 °C, which softens PLA.\n3. **Print the Knob** fin-down, as exported, with tree supports under the dial.\n4. **Glue** the two spacers together with their notches lined up, then glue the stack to the back of the face.\n5. **Fit the damper.** Push the knob's stem through the face from the front. From the back, set the rotor's hex socket onto the stem with its tab in the notch, then drive the M3 bolt through the rotor hub into the knob. Stop when the knob turns with light friction.\n\nThe cover has no screw holes. The References molecule holds the photos and the 3D scan of the old register, leveled and squared, plus an assembly that places the cover on the scanned wall.",
+      "readMeText": "# Aperture Heater Vent Cover\n\nA replacement for a 12 × 8 in sidewall heating register. Instead of louvers it has a rotary damper: twelve spiral slots in a plywood face plate line up with matching slots in a 3D-printed rotor behind it. Turn the knob 15° and the rotor's spokes slide across the slots and close the vent. Turn it back to open them.\n\nOpen area is about 17,500 mm² (27 in²), roughly the cross-section of the 6 in round duct that usually feeds a 12 × 8 boot.\n\nThe cover is two layers of 1/4 in plywood, 12.7 mm thick, so it sits a little behind the face of the baseboards. The rotor turns in the spacer's round opening. Its hub and the bolt head stick about 4 mm out of the back, into the duct opening.\n\n## Parts\n\n| Part | Made by | Qty |\n|---|---|---|\n| Face Plate | CNC, 1/4 in plywood | 1 |\n| Spacer Frame | CNC, 1/4 in plywood | 1 |\n| Rotor | 3D printed, PETG or ASA | 1 |\n| Knob | 3D printed, PETG or ASA | 1 |\n| M3 × 20 mm bolt, threads straight into the knob | bought | 1 |\n\n## Inputs\n\n- **Width** (349 mm): fits between the baseboards on either side of the old register. Measure that gap and subtract about 1 mm.\n- **Height** (300 mm): the cover sits on the floor and covers the old register's outline.\n- **Ply** (6.35 mm): plywood thickness. Measure your sheet; 1/4 in plywood is often 5.5 to 6 mm.\n- **Slots** (12): number of spiral slots. The damper closes at 180 / Slots degrees.\n- **Damper** (0 to 15): previews the damper; 0 is open, 15 is closed.\n\n## Files\n\n- **Vent Cover Plywood.gcode** (the Gcode atom at the top level): Maslow G-code for the face and the spacer on one 2 × 4 ft sheet, origin at the sheet's center. 1/4 in bit, two passes, 0.5 mm below the sheet.\n- **Vent Cover Rotor.step** and **Vent Cover Knob.step** (Rotary Damper / Print Files): the printed parts, already turned over for printing.\n\n## Making it\n\n1. **Cut** the face and the spacer with the G-code and a 1/4 in bit. The slot corners are rounded to suit it.\n2. **Print the Rotor** front face down, as exported, so the hex socket is on the bed. With its stop tab it is 254 mm long, so angle it on a 256 mm bed. Use PETG or ASA: register air can reach 50 to 60 °C, which softens PLA.\n3. **Print the Knob** fin-down, as exported, with tree supports under the dial.\n4. **Glue** the spacer to the back of the face.\n5. **Fit the damper.** Push the knob's stem through the face from the front. From the back, set the rotor's hex socket onto the stem with its tab in the spacer's notch, then drive the M3 bolt through the rotor hub into the knob. Stop when the knob turns with light friction.\n\nThe cover has no screw holes. The References molecule holds the photos and the 3D scan of the old register, leveled and squared, plus an assembly that places the cover on the scanned wall.",
       "global": true
     },
     {
@@ -4358,11 +4313,6 @@
       "ap2ID": "id-142524"
     },
     {
-      "ap2Name": "zDist",
-      "ap1ID": "id-141821",
-      "ap2ID": "id-142718"
-    },
-    {
       "ap2Name": "Slots",
       "ap1ID": "id-141824",
       "ap2ID": "id-141830"
@@ -4388,14 +4338,9 @@
       "ap2ID": "id-142192"
     },
     {
-      "ap2Name": "Shape4",
+      "ap2Name": "Shape3",
       "ap1ID": "id-141885",
       "ap2ID": "id-142724"
-    },
-    {
-      "ap2Name": "geometry",
-      "ap1ID": "id-141939",
-      "ap2ID": "id-142718"
     },
     {
       "ap2Name": "Shape 1",
@@ -4403,18 +4348,13 @@
       "ap2ID": "id-142724"
     },
     {
-      "ap2Name": "Shape5",
+      "ap2Name": "Shape4",
       "ap1ID": "id-142192",
       "ap2ID": "id-142724"
     },
     {
-      "ap2Name": "Shape3",
-      "ap1ID": "id-142524",
-      "ap2ID": "id-142724"
-    },
-    {
       "ap2Name": "Shape2",
-      "ap1ID": "id-142718",
+      "ap1ID": "id-142524",
       "ap2ID": "id-142724"
     },
     {

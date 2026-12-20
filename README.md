@@ -21,12 +21,14 @@ A replacement for a 12 × 8 in sidewall heating register. Instead of louvers it 
 
 Open area is about 17,500 mm² (27 in²), roughly the cross-section of the 6 in round duct that usually feeds a 12 × 8 boot.
 
+The cover is two layers of 1/4 in plywood, 12.7 mm thick, so it sits a little behind the face of the baseboards. The rotor turns in the spacer's round opening. Its hub and the bolt head stick about 4 mm out of the back, into the duct opening.
+
 ## Parts
 
 | Part | Made by | Qty |
 |---|---|---|
 | Face Plate | CNC, 1/4 in plywood | 1 |
-| Spacer Frame | CNC, 1/4 in plywood | 2, stacked |
+| Spacer Frame | CNC, 1/4 in plywood | 1 |
 | Rotor | 3D printed, PETG or ASA | 1 |
 | Knob | 3D printed, PETG or ASA | 1 |
 | M3 × 20 mm bolt, threads straight into the knob | bought | 1 |
@@ -41,16 +43,16 @@ Open area is about 17,500 mm² (27 in²), roughly the cross-section of the 6 in 
 
 ## Files
 
-- **Vent Cover Plywood.gcode** (the Gcode atom at the top level): Maslow G-code for the face and both spacers on one 2 × 4 ft sheet, origin at the sheet's center. 1/4 in bit, two passes, 0.5 mm below the sheet.
+- **Vent Cover Plywood.gcode** (the Gcode atom at the top level): Maslow G-code for the face and the spacer on one 2 × 4 ft sheet, origin at the sheet's center. 1/4 in bit, two passes, 0.5 mm below the sheet.
 - **Vent Cover Rotor.step** and **Vent Cover Knob.step** (Rotary Damper / Print Files): the printed parts, already turned over for printing.
 
 ## Making it
 
-1. **Cut** the face and two spacers with the G-code and a 1/4 in bit. The slot corners are rounded to suit it.
+1. **Cut** the face and the spacer with the G-code and a 1/4 in bit. The slot corners are rounded to suit it.
 2. **Print the Rotor** front face down, as exported, so the hex socket is on the bed. With its stop tab it is 254 mm long, so angle it on a 256 mm bed. Use PETG or ASA: register air can reach 50 to 60 °C, which softens PLA.
 3. **Print the Knob** fin-down, as exported, with tree supports under the dial.
-4. **Glue** the two spacers together with their notches lined up, then glue the stack to the back of the face.
-5. **Fit the damper.** Push the knob's stem through the face from the front. From the back, set the rotor's hex socket onto the stem with its tab in the notch, then drive the M3 bolt through the rotor hub into the knob. Stop when the knob turns with light friction.
+4. **Glue** the spacer to the back of the face.
+5. **Fit the damper.** Push the knob's stem through the face from the front. From the back, set the rotor's hex socket onto the stem with its tab in the spacer's notch, then drive the M3 bolt through the rotor hub into the knob. Stop when the knob turns with light friction.
 
 The cover has no screw holes. The References molecule holds the photos and the 3D scan of the old register, leveled and squared, plus an assembly that places the cover on the scanned wall.
 
