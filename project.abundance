@@ -210,8 +210,8 @@
         },
         {
           "atomType": "Assembly",
-          "x": 0.75,
-          "y": 0.75,
+          "x": 0.7533,
+          "y": 0.7308,
           "uniqueID": "id-142752",
           "ioValues": [
             {
@@ -263,6 +263,11 @@
           "ap2Name": "Shape2",
           "ap1ID": "id-142746",
           "ap2ID": "id-142752"
+        },
+        {
+          "ap2Name": "number or geometry",
+          "ap1ID": "id-142752",
+          "ap2ID": "id-141795"
         }
       ],
       "fileTypeVersion": 1
