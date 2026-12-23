@@ -275,7 +275,7 @@
     {
       "atomType": "Input",
       "x": 0.0187,
-      "y": 0.1649,
+      "y": 0.1136,
       "uniqueID": "id-141815",
       "name": "Width",
       "type": "number",
@@ -284,7 +284,7 @@
     {
       "atomType": "Input",
       "x": 0.0187,
-      "y": 0.3234,
+      "y": 0.1818,
       "uniqueID": "id-141818",
       "name": "Height",
       "type": "number",
@@ -293,7 +293,7 @@
     {
       "atomType": "Input",
       "x": 0.0187,
-      "y": 0.4333,
+      "y": 0.25,
       "uniqueID": "id-141821",
       "name": "Ply",
       "type": "number",
@@ -302,7 +302,7 @@
     {
       "atomType": "Input",
       "x": 0.0187,
-      "y": 0.6758,
+      "y": 0.3182,
       "uniqueID": "id-141824",
       "name": "Slots",
       "type": "number",
@@ -311,7 +311,7 @@
     {
       "atomType": "Input",
       "x": 0.0187,
-      "y": 0.886,
+      "y": 0.3863,
       "uniqueID": "id-141827",
       "name": "Damper",
       "type": "number",
@@ -3919,8 +3919,7 @@
         },
         {
           "name": "Part Padding",
-          "ioValue": 15,
-          "currentEquation": "15"
+          "ioValue": 15
         },
         {
           "name": "Orientations",
@@ -4243,8 +4242,7 @@
         },
         {
           "name": "Tool Size",
-          "ioValue": 5,
-          "currentEquation": "5"
+          "ioValue": 5
         },
         {
           "name": "Passes",
@@ -4260,8 +4258,7 @@
         },
         {
           "name": "Cut Through",
-          "ioValue": 1,
-          "currentEquation": "1"
+          "ioValue": 1
         },
         {
           "name": "Part Name",
@@ -4274,8 +4271,8 @@
     },
     {
       "atomType": "GitHubMolecule",
-      "x": 0.8677,
-      "y": 0.7502,
+      "x": 0.8697,
+      "y": 0.747,
       "uniqueID": "id-143538",
       "name": "Center_XY",
       "ioValues": [
@@ -4432,6 +4429,123 @@
       "unitsKey": "MM",
       "fileTypeVersion": 1,
       "scaleToProjectUnits": true
+    },
+    {
+      "atomType": "GitHubMolecule",
+      "x": 0.7857,
+      "y": 0.8634,
+      "uniqueID": "id-144140",
+      "name": "IthFromAssembly",
+      "ioValues": [
+        {
+          "name": "geometry",
+          "ioValue": "__GEOMETRY_INPUT__"
+        },
+        {
+          "name": "i",
+          "ioValue": 1
+        }
+      ],
+      "topLevel": false,
+      "allAtoms": [
+        {
+          "atomType": "Output",
+          "x": 0.98,
+          "y": 0.5,
+          "uniqueID": "id-144136",
+          "ioValues": [
+            {
+              "name": "number or geometry",
+              "ioValue": "__GEOMETRY_INPUT__"
+            }
+          ]
+        },
+        {
+          "atomType": "Code",
+          "x": 0.5026,
+          "y": 0.6845,
+          "uniqueID": "id-144137",
+          "ioValues": [
+            {
+              "name": "geometry",
+              "ioValue": "__GEOMETRY_INPUT__"
+            },
+            {
+              "name": "i",
+              "ioValue": 1
+            }
+          ],
+          "interpreterVersion": 0,
+          "code": "\n      const Inputs = [\n       {inputName: \"geometry\", type: \"geometry\", defaultValue: null},\n      {inputName: \"i\", type: \"number\", defaultValue: 0},\n      ]\n      //This defines the molecules inputs and creates variables with the same names which can be referenced in the code\n\n      //Gets the shape from the library - no need to clone or access geometry directly\n      let importedShape = library[geometry]\n      let j = 0;\n      console.log(\"foo\")\n      console.log(importedShape)\n      const leafList = await AssemblyAsIterable(importedShape)\n      console.log(leafList)\n      if (i >= leafList.length) {\n        throw new Error(`Assembly only has ${leafList.length} entries. Tried to find index: ${i}.`)\n      }\n      return leafList[i]\n\n\n      /**\n      Built-in Functions Available:\n      - Move(geometry, x, y, z) - Move a shape in 3D space\n      - Rotate(geometry, x, y, z) - Rotate a shape around X, Y, Z axes (degrees)\n      - Scale(geometry, factor) - Scale a shape by a factor\n      - Assembly([shapes]) - Combine multiple shapes into an assembly\n      - Intersect(shape1, shape2) - Boolean intersection of two shapes\n      - GetBounds(geometry) - Get the bounding box of a shape\n      - Fillet(geometry, radius) - Round edges with specified radius\n      - Chamfer(geometry, size) - Bevel edges with specified size\n\n      To Use the Code Atom, enter your inputs to the input list as an object array:\n      const Inputs = [\n        {inputName: \"shape\", type: \"geometry\", defaultValue: null},\n        {inputName: \"dist\", type: \"number\", defaultValue: 5},\n        {inputName: \"height\", type: \"number\", defaultValue: 10}\n      ]\n\n      Access imported geometry using library[inputName] - the built-in functions handle \n      the complexity of accessing geometry arrays and maintaining metadata automatically.\n\n      Simple Example - Move a shape:\n         const Inputs = [\n          {inputName: \"shape\", type: \"geometry\", defaultValue: null},\n          {inputName: \"x\", type: \"number\", defaultValue: 5}\n        ]\n        let movedShape = await Move(library[shape], x, 0, 0)\n        return movedShape\n      */\n      "
+        },
+        {
+          "atomType": "Input",
+          "x": 0.0187,
+          "y": 0.1136,
+          "uniqueID": "id-144138",
+          "name": "geometry",
+          "type": "geometry",
+          "options": []
+        },
+        {
+          "atomType": "Input",
+          "x": 0.0187,
+          "y": 0.1818,
+          "uniqueID": "id-144139",
+          "name": "i",
+          "type": "number",
+          "options": []
+        }
+      ],
+      "allConnectors": [
+        {
+          "ap2Name": "number or geometry",
+          "ap1ID": "id-144137",
+          "ap2ID": "id-144136"
+        },
+        {
+          "ap2Name": "geometry",
+          "ap1ID": "id-144138",
+          "ap2ID": "id-144137"
+        },
+        {
+          "ap2Name": "i",
+          "ap1ID": "id-144139",
+          "ap2ID": "id-144137"
+        }
+      ],
+      "parentRepo": {
+        "contentURL": "https://raw.githubusercontent.com/tristan-huber/IthFromAssembly/master/project.abundance?sanitize=true",
+        "dateCreated": "2025-11-03T02:49:44Z",
+        "dateModified": "2025-11-03T03:23:29Z",
+        "description": "Get the ith leaf from an assembly",
+        "forks": 1,
+        "githubMoleculesUsed": [],
+        "html_url": "https://github.com/tristan-huber/IthFromAssembly",
+        "lastFoundGit": "2026-12-23T18:23:38.960Z",
+        "likes": 0,
+        "owner": "tristan-huber",
+        "pngURL": "https://raw.githubusercontent.com/tristan-huber/IthFromAssembly/master/project.png?sanitize=true",
+        "privateRepo": false,
+        "pullRequests": [],
+        "ranking": 3,
+        "readme": "https://raw.githubusercontent.com/tristan-huber/IthFromAssembly/master/README.md?sanitize=true",
+        "searchField": "ithfromassembly tristan-huber get the ith leaf from an assembly abundance-tool",
+        "svgURL": "https://raw.githubusercontent.com/tristan-huber/IthFromAssembly/master/project.svg?sanitize=true",
+        "topMoleculeID": "",
+        "topics": [
+          "abundance-tool"
+        ],
+        "userRanking": 0.2,
+        "userSetAsThumbnail": false,
+        "yyyy": 2025,
+        "repoName": "IthFromAssembly",
+        "isLocal": false
+      },
+      "lastReloadedFromGithubAt": 1798064413006,
+      "unitsKey": "Unitless",
+      "fileTypeVersion": 1,
+      "scaleToProjectUnits": true
     }
   ],
   "allConnectors": [
@@ -4556,14 +4670,19 @@
       "ap2ID": "id-142764"
     },
     {
-      "ap2Name": "Geometry",
+      "ap2Name": "geometry",
       "ap1ID": "id-142764",
-      "ap2ID": "id-143538"
+      "ap2ID": "id-144140"
     },
     {
       "ap2Name": "geometry",
       "ap1ID": "id-143538",
       "ap2ID": "id-142908"
+    },
+    {
+      "ap2Name": "Geometry",
+      "ap1ID": "id-144140",
+      "ap2ID": "id-143538"
     }
   ],
   "unitsKey": "MM",
