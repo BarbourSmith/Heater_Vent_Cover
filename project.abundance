@@ -31,7 +31,7 @@
     {
       "atomType": "Output",
       "x": 0.98,
-      "y": 0.5862,
+      "y": 0.5847,
       "uniqueID": "id-141791",
       "ioValues": [
         {
@@ -42,8 +42,8 @@
     },
     {
       "atomType": "Molecule",
-      "x": 0.6603,
-      "y": 0.6761,
+      "x": 0.6376,
+      "y": 0.1487,
       "uniqueID": "id-141793",
       "name": "References",
       "ioValues": [
@@ -275,7 +275,7 @@
     {
       "atomType": "Input",
       "x": 0.0187,
-      "y": 0.1136,
+      "y": 0.1649,
       "uniqueID": "id-141815",
       "name": "Width",
       "type": "number",
@@ -284,7 +284,7 @@
     {
       "atomType": "Input",
       "x": 0.0187,
-      "y": 0.249,
+      "y": 0.3234,
       "uniqueID": "id-141818",
       "name": "Height",
       "type": "number",
@@ -293,7 +293,7 @@
     {
       "atomType": "Input",
       "x": 0.0187,
-      "y": 0.4074,
+      "y": 0.4333,
       "uniqueID": "id-141821",
       "name": "Ply",
       "type": "number",
@@ -302,7 +302,7 @@
     {
       "atomType": "Input",
       "x": 0.0187,
-      "y": 0.5853,
+      "y": 0.6758,
       "uniqueID": "id-141824",
       "name": "Slots",
       "type": "number",
@@ -311,7 +311,7 @@
     {
       "atomType": "Input",
       "x": 0.0187,
-      "y": 0.7728,
+      "y": 0.886,
       "uniqueID": "id-141827",
       "name": "Damper",
       "type": "number",
@@ -319,8 +319,8 @@
     },
     {
       "atomType": "Molecule",
-      "x": 0.2222,
-      "y": 0.7405,
+      "x": 0.2573,
+      "y": 0.6855,
       "uniqueID": "id-141830",
       "name": "Rosette Slots",
       "ioValues": [
@@ -599,7 +599,7 @@
     {
       "atomType": "Molecule",
       "x": 0.3406,
-      "y": 0.4222,
+      "y": 0.412,
       "uniqueID": "id-141885",
       "name": "Face Plate",
       "ioValues": [
@@ -946,8 +946,8 @@
     },
     {
       "atomType": "Molecule",
-      "x": 0.2434,
-      "y": 0.4915,
+      "x": 0.3406,
+      "y": 0.212,
       "uniqueID": "id-141939",
       "name": "Spacer Frame",
       "ioValues": [
@@ -1207,8 +1207,8 @@
     },
     {
       "atomType": "Molecule",
-      "x": 0.3406,
-      "y": 0.8222,
+      "x": 0.2983,
+      "y": 0.9216,
       "uniqueID": "id-142192",
       "name": "Rotary Damper",
       "ioValues": [
@@ -3440,7 +3440,7 @@
     {
       "atomType": "Molecule",
       "x": 0.3406,
-      "y": 0.6222,
+      "y": 0.612,
       "uniqueID": "id-142524",
       "name": "Rotor Clearance",
       "ioValues": [
@@ -3796,7 +3796,7 @@
     {
       "atomType": "Assembly",
       "x": 0.4472,
-      "y": 0.7042,
+      "y": 0.6984,
       "uniqueID": "id-142724",
       "ioValues": [
         {
@@ -3827,8 +3827,8 @@
     },
     {
       "atomType": "ExtractTag",
-      "x": 0.5537,
-      "y": 0.5862,
+      "x": 0.5787,
+      "y": 0.3816,
       "uniqueID": "id-142734",
       "name": "Extract printed, wood, Untagged, Not Keep Out",
       "ioValues": [
@@ -3848,7 +3848,7 @@
     {
       "atomType": "ExtractTag",
       "x": 0.5537,
-      "y": 0.8222,
+      "y": 0.812,
       "uniqueID": "id-142758",
       "name": "Extract wood",
       "ioValues": [
@@ -3866,8 +3866,8 @@
     },
     {
       "atomType": "CutOrient",
-      "x": 0.6603,
-      "y": 0.9315,
+      "x": 0.6673,
+      "y": 0.7955,
       "uniqueID": "id-142761",
       "name": "Cut Orient",
       "ioValues": [
@@ -3901,7 +3901,7 @@
     {
       "atomType": "CutLayout",
       "x": 0.7669,
-      "y": 0.6777,
+      "y": 0.6743,
       "uniqueID": "id-142764",
       "name": "Cut Layout",
       "ioValues": [
@@ -3919,8 +3919,8 @@
         },
         {
           "name": "Part Padding",
-          "ioValue": 10,
-          "currentEquation": "10"
+          "ioValue": 15,
+          "currentEquation": "15"
         },
         {
           "name": "Orientations",
@@ -3955,8 +3955,8 @@
     },
     {
       "atomType": "GitHubMolecule",
-      "x": 0.6603,
-      "y": 0.8038,
+      "x": 0.6607,
+      "y": 0.5982,
       "uniqueID": "id-142858",
       "name": "Cross-Section",
       "ioValues": [
@@ -4233,8 +4233,8 @@
     },
     {
       "atomType": "Gcode",
-      "x": 0.8734,
-      "y": 0.6794,
+      "x": 0.9451,
+      "y": 0.8213,
       "uniqueID": "id-142908",
       "ioValues": [
         {
@@ -4243,11 +4243,12 @@
         },
         {
           "name": "Tool Size",
-          "ioValue": 6.35
+          "ioValue": 5,
+          "currentEquation": "5"
         },
         {
           "name": "Passes",
-          "ioValue": 2
+          "ioValue": 5
         },
         {
           "name": "Speed",
@@ -4259,7 +4260,8 @@
         },
         {
           "name": "Cut Through",
-          "ioValue": 0.5
+          "ioValue": 1,
+          "currentEquation": "1"
         },
         {
           "name": "Part Name",
@@ -4269,6 +4271,167 @@
       ],
       "partName": "Heater_Vent_Cover",
       "sortDirection": "Left"
+    },
+    {
+      "atomType": "GitHubMolecule",
+      "x": 0.8677,
+      "y": 0.7502,
+      "uniqueID": "id-143538",
+      "name": "Center_XY",
+      "ioValues": [
+        {
+          "name": "Geometry",
+          "ioValue": "__GEOMETRY_INPUT__"
+        }
+      ],
+      "topLevel": false,
+      "allAtoms": [
+        {
+          "atomType": "Code",
+          "x": 0.6,
+          "y": 0.4,
+          "uniqueID": "id-143532",
+          "ioValues": [
+            {
+              "name": "A",
+              "ioValue": "__GEOMETRY_INPUT__"
+            }
+          ],
+          "interpreterVersion": 1,
+          "code": "/**\n * Recenters geometry input \"A\" in the XY plane based on its bounding box.\n * Z is left unchanged.\n */\nfunction run(A: Assembly) {\n  if (!A) {\n    // Nothing to do if no input provided\n    return null;\n  }\n\n  const total = A.leafCount();\n\n  // Pass 1: accumulate the XY bounding box across every part of A.\n  let minX = Infinity;\n  let minY = Infinity;\n  let maxX = -Infinity;\n  let maxY = -Infinity;\n  let measured = 0;\n  A.onLeafs((leaf) => {\n    progress(`measuring part ${++measured}/${total}`);\n    // bounds is [[minX, minY, (minZ)], [maxX, maxY, (maxZ)]] for both 3D\n    // shapes and 2D drawings.\n    const [min, max] = leaf.geometry.boundingBox.bounds;\n    minX = Math.min(minX, min[0]);\n    minY = Math.min(minY, min[1]);\n    maxX = Math.max(maxX, max[0]);\n    maxY = Math.max(maxY, max[1]);\n    return leaf;\n  });\n\n  // Translation that moves the bounding box center to the origin in XY.\n  const dx = -(minX + maxX) / 2;\n  const dy = -(minY + maxY) / 2;\n\n  // Pass 2: move every part by the same offset.\n  let moved = 0;\n  return A.onLeafs((leaf) => {\n    progress(`moving part ${++moved}/${total}`);\n    const geometry = leaf.is2D()\n      ? leaf.geometry.clone().translate(dx, dy)\n      : leaf.geometry.clone().translate(dx, dy, 0);\n    return new Assembly({ ...leaf, geometry });\n  });\n}",
+          "compiledCode": "\"use strict\";\n/**\n * Recenters geometry input \"A\" in the XY plane based on its bounding box.\n * Z is left unchanged.\n */\nfunction run(A) {\n    if (!A) {\n        // Nothing to do if no input provided\n        return null;\n    }\n    const total = A.leafCount();\n    // Pass 1: accumulate the XY bounding box across every part of A.\n    let minX = Infinity;\n    let minY = Infinity;\n    let maxX = -Infinity;\n    let maxY = -Infinity;\n    let measured = 0;\n    A.onLeafs((leaf) => {\n        progress(`measuring part ${++measured}/${total}`);\n        // bounds is [[minX, minY, (minZ)], [maxX, maxY, (maxZ)]] for both 3D\n        // shapes and 2D drawings.\n        const [min, max] = leaf.geometry.boundingBox.bounds;\n        minX = Math.min(minX, min[0]);\n        minY = Math.min(minY, min[1]);\n        maxX = Math.max(maxX, max[0]);\n        maxY = Math.max(maxY, max[1]);\n        return leaf;\n    });\n    // Translation that moves the bounding box center to the origin in XY.\n    const dx = -(minX + maxX) / 2;\n    const dy = -(minY + maxY) / 2;\n    // Pass 2: move every part by the same offset.\n    let moved = 0;\n    return A.onLeafs((leaf) => {\n        progress(`moving part ${++moved}/${total}`);\n        const geometry = leaf.is2D()\n            ? leaf.geometry.clone().translate(dx, dy)\n            : leaf.geometry.clone().translate(dx, dy, 0);\n        return new Assembly({ ...leaf, geometry });\n    });\n}\n"
+        },
+        {
+          "atomType": "Output",
+          "x": 1,
+          "y": 0.5,
+          "uniqueID": "id-143533",
+          "ioValues": [
+            {
+              "name": "number or geometry",
+              "ioValue": "__GEOMETRY_INPUT__"
+            }
+          ]
+        },
+        {
+          "atomType": "Rectangle",
+          "x": 0.2,
+          "y": 0.6,
+          "uniqueID": "id-143534",
+          "ioValues": [
+            {
+              "name": "x length",
+              "ioValue": 10
+            },
+            {
+              "name": "y length",
+              "ioValue": 10
+            }
+          ]
+        },
+        {
+          "atomType": "Extrude",
+          "x": 0.3,
+          "y": 0.6,
+          "uniqueID": "id-143535",
+          "ioValues": [
+            {
+              "name": "geometry",
+              "ioValue": "__GEOMETRY_INPUT__"
+            },
+            {
+              "name": "height",
+              "ioValue": 10
+            }
+          ]
+        },
+        {
+          "atomType": "Move",
+          "x": 0.5,
+          "y": 0.6,
+          "uniqueID": "id-143536",
+          "ioValues": [
+            {
+              "name": "geometry",
+              "ioValue": "__GEOMETRY_INPUT__"
+            },
+            {
+              "name": "xDist",
+              "ioValue": 50
+            },
+            {
+              "name": "yDist",
+              "ioValue": 30
+            },
+            {
+              "name": "zDist",
+              "ioValue": 0
+            }
+          ]
+        },
+        {
+          "atomType": "Input",
+          "x": 0.0187,
+          "y": 0.1136,
+          "uniqueID": "id-143537",
+          "name": "Geometry",
+          "type": "geometry",
+          "options": []
+        }
+      ],
+      "allConnectors": [
+        {
+          "ap2Name": "number or geometry",
+          "ap1ID": "id-143532",
+          "ap2ID": "id-143533"
+        },
+        {
+          "ap2Name": "geometry",
+          "ap1ID": "id-143534",
+          "ap2ID": "id-143535"
+        },
+        {
+          "ap2Name": "geometry",
+          "ap1ID": "id-143535",
+          "ap2ID": "id-143536"
+        },
+        {
+          "ap2Name": "A",
+          "ap1ID": "id-143537",
+          "ap2ID": "id-143532"
+        }
+      ],
+      "parentRepo": {
+        "contentURL": "https://raw.githubusercontent.com/BarbourSmith/Center_XY/master/project.abundance?sanitize=true",
+        "dateCreated": "2025-12-04T19:44:27Z",
+        "dateModified": "739887",
+        "description": "This takes an input shape and moves it to be centered on the XY plane",
+        "forks": 0,
+        "githubMoleculesUsed": [],
+        "html_url": "https://github.com/BarbourSmith/Center_XY",
+        "lastFoundGit": "2026-12-23T18:23:38.960Z",
+        "likes": 0,
+        "owner": "BarbourSmith",
+        "pngURL": "https://raw.githubusercontent.com/BarbourSmith/Center_XY/main/project.png",
+        "privateRepo": false,
+        "pullRequests": [],
+        "ranking": 4,
+        "readme": "https://raw.githubusercontent.com/BarbourSmith/Center_XY/master/README.md?sanitize=true",
+        "searchField": "center_xy barboursmith this takes an input shape and moves it to be centered on the xy plane ",
+        "svgURL": "https://raw.githubusercontent.com/BarbourSmith/Center_XY/master/project.svg?sanitize=true",
+        "topMoleculeID": "",
+        "topics": [],
+        "userRanking": 0,
+        "userSetAsThumbnail": false,
+        "userSetThumbnail": true,
+        "yyyy": 2025,
+        "repoName": "Center_XY",
+        "isLocal": false
+      },
+      "lastReloadedFromGithubAt": 1798060685169,
+      "unitsKey": "MM",
+      "fileTypeVersion": 1,
+      "scaleToProjectUnits": true
     }
   ],
   "allConnectors": [
@@ -4393,8 +4556,13 @@
       "ap2ID": "id-142764"
     },
     {
-      "ap2Name": "geometry",
+      "ap2Name": "Geometry",
       "ap1ID": "id-142764",
+      "ap2ID": "id-143538"
+    },
+    {
+      "ap2Name": "geometry",
+      "ap1ID": "id-143538",
       "ap2ID": "id-142908"
     }
   ],
